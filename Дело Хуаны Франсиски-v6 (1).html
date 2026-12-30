@@ -1,0 +1,1110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дело Хуаны Франсиски — Визуальная новелла</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #090706;
+      --bg-panel: #15110e;
+      --bg-elevated: #201a14;
+      --border-ink: #382e24;
+      --border-gold: #a5844c;
+      --text-main: #efe6d5;
+      --text-muted: #a6967d;
+      --accent-gold: #d2ac6b;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(165, 132, 76, 0.12), transparent 52%),
+        var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-serif-lit {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .vn-shell {
+      background: linear-gradient(180deg, #191410 0%, #110e0b 100%);
+      border: 1px solid var(--border-ink);
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 238, 200, 0.05);
+    }
+
+    .stage-art {
+      position: relative;
+      background: #0d0a08;
+      border-bottom: 1px solid var(--border-ink);
+      overflow: hidden;
+    }
+
+    .stage-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .dialogue-surface {
+      background: linear-gradient(180deg, #17120e 0%, #100c09 100%);
+      border-top: 1px solid #352b22;
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .vn-btn {
+      background: rgba(32, 26, 20, 0.96);
+      border: 1px solid #4a3c2f;
+      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .vn-btn:hover {
+      background: rgba(52, 42, 31, 0.98);
+      border-color: var(--border-gold);
+      transform: translateY(-1px);
+    }
+
+    .next-btn {
+      background: linear-gradient(180deg, #2d241b 0%, #201a14 100%);
+      border: 1px solid #7d643b;
+      transition: all 0.16s ease;
+    }
+
+    .next-btn:hover {
+      border-color: #d2ac6b;
+      background: linear-gradient(180deg, #3a2e22 0%, #282018 100%);
+    }
+
+    .fade-scene {
+      animation: fadeScene 0.3s ease-out;
+    }
+
+    @keyframes fadeScene {
+      from { opacity: 0.22; transform: scale(1.01); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .cursor-blink::after {
+      content: "▌";
+      display: inline-block;
+      margin-left: 2px;
+      color: var(--accent-gold);
+      animation: blink 0.8s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      to { visibility: hidden; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-900/60 selection:text-amber-100">
+  <div class="min-h-screen w-full flex flex-col items-center px-2 py-2 sm:px-5 sm:py-4">
+    <div class="w-full max-w-5xl flex flex-col flex-1 gap-2.5 sm:gap-3">
+
+      <!-- Верхняя панель -->
+      <header class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs sm:text-sm text-[#a6967d]">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-[#d2ac6b]"></span>
+          <span class="font-serif-lit text-lg sm:text-xl tracking-wide text-[#f2eadb]">Дело Хуаны Франсиски</span>
+          <span class="hidden sm:inline text-[#5c5041]">·</span>
+          <span class="hidden sm:inline text-[#9a8b73]">Ла-Пальма, XVII век</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="backBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-[#15110e] border border-[#382e24] text-[#d9ceba] hover:border-[#a5844c] transition cursor-pointer"
+          >
+            Назад
+          </button>
+          <button
+            id="journalBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-[#15110e] border border-[#382e24] text-[#e7dcc7] hover:border-[#a5844c] transition cursor-pointer"
+            aria-expanded="false"
+          >
+            Заметки дела
+          </button>
+          <button
+            id="restartBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-[#15110e] border border-[#382e24] text-[#a6967d] hover:text-[#efe6d5] hover:border-[#6a5b48] transition cursor-pointer"
+          >
+            Начать заново
+          </button>
+        </div>
+      </header>
+
+      <!-- Строка уведомления внутри страницы (без модальных оверлеев) -->
+      <section
+        id="noticeBanner"
+        class="hidden vn-shell rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm"
+      >
+        <div id="noticeText" class="text-[#e7dcc7]"></div>
+        <div id="noticeActions" class="flex items-center gap-2"></div>
+      </section>
+
+      <!-- Складная панель заметок дела -->
+      <section
+        id="journalPanel"
+        class="hidden vn-shell rounded-xl p-4 text-xs sm:text-sm text-[#d9ceba]"
+        aria-label="Заметки дела"
+      >
+        <div class="flex items-center justify-between border-b border-[#382e24] pb-2 mb-2.5">
+          <span class="uppercase tracking-[0.16em] text-[11px] text-[#d2ac6b]">Открытые записи</span>
+          <span id="journalCount" class="text-[#8f816c]">0 записей</span>
+        </div>
+        <div id="journalList" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+      </section>
+
+      <!-- Главное окно визуальной новеллы -->
+      <main class="vn-shell rounded-2xl overflow-hidden flex flex-col flex-1">
+        <div id="stageArt" class="stage-art w-full h-[44vh] sm:h-[52vh] min-h-[240px] max-h-[500px] fade-scene"></div>
+
+        <div id="dialogueSurface" class="dialogue-surface flex flex-col flex-1 justify-between p-4 sm:p-6">
+          <div id="dialogueTopBar">
+            <div class="flex items-center justify-between gap-2 min-h-[26px] mb-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="speakerBadge" class="hidden px-3 py-0.5 rounded-full bg-[#2a2119] border border-[#755e39] text-xs sm:text-sm font-medium text-[#f1e1bc]"></span>
+                <span id="sceneMeta" class="text-[11px] uppercase tracking-[0.18em] text-[#a5844c]"></span>
+              </div>
+              <span id="stepCounter" class="text-[11px] font-mono text-[#7a6d5b]"></span>
+            </div>
+
+            <div
+              id="dialogueBox"
+              class="cursor-pointer select-none min-h-[104px] sm:min-h-[118px] flex flex-col justify-start"
+              title="Нажмите, чтобы допечатать или перейти дальше"
+            >
+              <p id="dialogueText" class="font-serif-lit text-[19px] sm:text-[23px] leading-[1.52] text-[#f7f0e2]"></p>
+            </div>
+          </div>
+
+          <div id="extraContainer" class="mt-3 hidden"></div>
+          <div id="controlsArea" class="mt-4 pt-3 border-t border-[#2b231c] flex flex-col gap-2"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const SAVE_KEY = 'juana_francisca_save_v7';
+    const SEEN_ENDINGS_KEY = 'juana_francisca_endings_72_v1';
+
+    const createInitialState = () => ({
+      currentStage: 'intro',
+      church: null, // 'fear' | 'tradition'
+      first: null,  // 'juana' | 'witnesses'
+      inspected: { complaints: false, knots: false, potions: false },
+      item: null,   // 'thread' | 'potion' | 'none'
+      thoughtId: null,
+      verdictIdx: null,
+      journal: [],
+      epilogueData: null
+    });
+
+    let state = createInitialState();
+
+    // =========================================================================
+    // 11 СТИЛИЗОВАННЫХ SVG-СЦЕН
+    // =========================================================================
+    const SCENES_SVG = {
+      arrival: `
+        <svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="skyWarm" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e5ad63"/>
+              <stop offset="52%" stop-color="#c97b46"/>
+              <stop offset="100%" stop-color="#5d3828"/>
+            </linearGradient>
+            <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3c576b"/>
+              <stop offset="100%" stop-color="#192834"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="620" fill="url(#skyWarm)"/>
+          <circle cx="860" cy="175" r="58" fill="#fff3cf" opacity="0.95"/>
+          <rect y="390" width="1200" height="230" fill="url(#seaGrad)"/>
+          <polygon points="0,420 180,215 340,265 520,175 710,335 890,395 0,420" fill="#3a2923"/>
+          <g fill="#f1e4cc">
+            <rect x="210" y="348" width="44" height="32" rx="2"/>
+            <rect x="262" y="338" width="52" height="42" rx="2"/>
+            <rect x="322" y="355" width="38" height="25" rx="2"/>
+          </g>
+          <path d="M0 540 Q320 495 660 545 T1200 520 L1200 620 L0 620 Z" fill="#231914"/>
+        </svg>
+      `,
+      dream_room: `
+        <svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="candleDream" cx="55%" cy="52%" r="62%">
+              <stop offset="0%" stop-color="#ffd992" stop-opacity="0.65"/>
+              <stop offset="55%" stop-color="#9e6238" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#261c15" stop-opacity="0.95"/>
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="620" fill="#2b2119"/>
+          <rect width="1200" height="620" fill="url(#candleDream)"/>
+          <rect x="190" y="90" width="190" height="255" rx="8" fill="#384d63" stroke="#6d553d" stroke-width="10"/>
+          <circle cx="255" cy="155" r="26" fill="#eef4fa" opacity="0.82"/>
+          <rect x="440" y="410" width="520" height="30" rx="4" fill="#4f3b2b"/>
+          <rect x="688" y="344" width="20" height="66" rx="4" fill="#f3e8d2"/>
+          <ellipse cx="698" cy="328" rx="11" ry="20" fill="#ffe49e"/>
+          <rect x="550" y="392" width="110" height="18" rx="3" fill="#ead8b7"/>
+          <circle cx="605" cy="395" r="10" fill="#b8382d"/>
+          <path d="M510 392 L665 392 L672 410 L504 410 Z" fill="#d4be96" opacity="0.7"/>
+        </svg>
+      `,
+      letter: `
+        <svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="parchment" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f2e3c6"/>
+              <stop offset="100%" stop-color="#d5ba8e"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="620" fill="#271e17"/>
+          <g transform="rotate(-2 600 310)">
+            <rect x="330" y="75" width="540" height="470" rx="10" fill="url(#parchment)" stroke="#9d7b49" stroke-width="4"/>
+            <line x1="600" y1="125" x2="600" y2="188" stroke="#853027" stroke-width="5"/>
+            <line x1="576" y1="146" x2="624" y2="146" stroke="#853027" stroke-width="5"/>
+            <g stroke="#5b4730" stroke-width="3" opacity="0.65" stroke-linecap="round">
+              <line x1="395" y1="225" x2="805" y2="225"/>
+              <line x1="395" y1="258" x2="770" y2="258"/>
+              <line x1="395" y1="291" x2="800" y2="291"/>
+              <line x1="395" y1="324" x2="740" y2="324"/>
+              <line x1="395" y1="357" x2="790" y2="357"/>
+            </g>
+            <circle cx="600" cy="458" r="42" fill="#9c2c24"/>
+            <circle cx="600" cy="458" r="32" fill="#bc3b31"/>
+          </g>
+        </svg>
+      `,
+      evidence_desk: `
+        <svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="deskGlow" cx="50%" cy="46%" r="65%">
+              <stop offset="0%" stop-color="#f5cf87" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#241a13" stop-opacity="0.96"/>
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="620" fill="#2b2018"/>
+          <rect width="1200" height="620" fill="url(#deskGlow)"/>
+          <rect x="0" y="445" width="1200" height="175" fill="#473425"/>
+          <line x1="0" y1="445" x2="1200" y2="445" stroke="#8a6949" stroke-width="4"/>
+
+          <g transform="translate(115, 118) rotate(-4)">
+            <rect x="0" y="18" width="215" height="295" rx="5" fill="#e7d6b6" stroke="#8d704e" stroke-width="2.5"/>
+            <path d="M22 52 Q65 44 108 55 T192 50 M22 86 Q72 95 124 83 T190 89 M22 120 Q58 112 102 123 T185 118 M22 154 Q80 162 135 151 T188 156" fill="none" stroke="#463524" stroke-width="2.5" stroke-linecap="round" opacity="0.78"/>
+            <circle cx="165" cy="252" r="17" fill="#a52f26"/>
+          </g>
+          <g transform="translate(235, 146) rotate(2)">
+            <rect x="0" y="18" width="215" height="295" rx="5" fill="#f0e2c6" stroke="#997a55" stroke-width="2.5"/>
+            <path d="M24 54 Q70 62 118 50 T192 57 M24 89 Q62 79 112 92 T186 86 M24 124 Q78 134 128 121 T190 127 M24 159 Q56 150 105 162 T178 157" fill="none" stroke="#463524" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+          </g>
+          <g transform="translate(362, 128) rotate(5)">
+            <rect x="0" y="18" width="215" height="295" rx="5" fill="#f5e7cb" stroke="#a3825a" stroke-width="2.5"/>
+            <path d="M24 54 Q68 46 114 58 T190 52 M24 90 Q74 98 126 86 T188 92 M24 126 Q58 118 104 129 T184 123 M24 162 Q82 170 132 158 T186 164" fill="none" stroke="#463524" stroke-width="2.5" stroke-linecap="round" opacity="0.82"/>
+            <circle cx="164" cy="256" r="16" fill="#b4342a"/>
+          </g>
+
+          <g transform="translate(625, 195) rotate(-2)">
+            <rect x="0" y="0" width="210" height="255" rx="6" fill="#ead7b4" stroke="#8f6a46" stroke-width="3"/>
+            <path d="M24 44 Q75 36 125 48 T184 42 M24 82 Q68 90 116 78 T176 84 M24 120 Q80 112 132 124 T182 118" fill="none" stroke="#4a3725" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+            <path d="M44 196 Q84 162 126 198 T178 188" fill="none" stroke="#d43228" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="76" cy="181" r="8" fill="#9c221b"/>
+            <circle cx="124" cy="196" r="8" fill="#9c221b"/>
+            <circle cx="162" cy="191" r="7" fill="#9c221b"/>
+          </g>
+
+          <rect x="898" y="255" width="56" height="155" rx="14" fill="#3f6958" stroke="#87b09d" stroke-width="3"/>
+          <rect x="910" y="220" width="32" height="38" rx="4" fill="#594331" stroke="#967456" stroke-width="2.5"/>
+          <rect x="906" y="305" width="40" height="58" rx="3" fill="#f3e5cb" opacity="0.92"/>
+          <ellipse cx="1012" cy="348" rx="46" ry="62" fill="#852b27" stroke="#cf675c" stroke-width="3"/>
+          <rect x="989" y="264" width="46" height="28" rx="4" fill="#7c593c" stroke="#b38862" stroke-width="2.5"/>
+          <rect x="1082" y="328" width="44" height="84" rx="11" fill="#b47729" stroke="#e5c07d" stroke-width="2.5"/>
+        </svg>
+      `,
+      cell: `
+        <svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="cellTorch" cx="62%" cy="38%" r="60%">
+              <stop offset="0%" stop-color="#f2c479" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#221a14" stop-opacity="0.95"/>
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="620" fill="#2c221b"/>
+          <rect width="1200" height="620" fill="url(#cellTorch)"/>
+          <!-- Решётка окна -->
+          <rect x="740" y="85" width="175" height="215" rx="8" fill="#465e78" stroke="#7d644b" stroke-width="10"/>
+          <line x1="798" y1="85" x2="798" y2="300" stroke="#362a21" stroke-width="7"/>
+          <line x1="856" y1="85" x2="856" y2="300" stroke="#362a21" stroke-width="7"/>
+          <line x1="740" y1="157" x2="915" y2="157" stroke="#362a21" stroke-width="7"/>
+          <line x1="740" y1="229" x2="915" y2="229" stroke="#362a21" stroke-width="7"/>
+          <!-- Каменная арка -->
+          <path d="M0 0 L1200 0 L1200 620 L0 620 Z M170 620 L170 270 A430 250 0 0 1 1030 270 L1030 620 Z" fill="#3b2f26" opacity="0.72"/>
+          <!-- Хуана Франсиска (ясный силуэт и черты) -->
+          <path d="M430 620 Q450 415 545 385 Q640 415 660 620 Z" fill="#6b513d"/>
+          <path d="M472 620 Q488 455 545 430 Q602 455 618 620 Z" fill="#9c7b5c"/>
+          <path d="M495 270 Q545 215 595 275 L605 380 L485 380 Z" fill="#4c382a"/>
+          <circle cx="545" cy="312" r="46" fill="#d9b391"/>
+          <circle cx="529" cy="306" r="5" fill="#2c1f16"/>
+          <circle cx="561" cy="306" r="5" fill="#2c1f16"/>
+          <path d="M533 334 Q545 342 557 334" fill="none" stroke="#6f4834" stroke-width="3" stroke-linecap="round"/>
+          <!-- Деревянная скамья -->
+          <rect x="330" y="510" width="540" height="28" rx="4" fill="#5c4330" stroke="#8a684b" stroke-width="3"/>
+        </svg>
+      `,
+      items: `
+        <svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="itemsGlow" cx="50%" cy="52%" r="62%">
+              <stop offset="0%" stop-color="#f2c982" stop-opacity="0.42"/>
+              <stop offset="100%" stop-color="#221913" stop-opacity="0.96"/>
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="620" fill="#2a2018"/>
+          <rect width="1200" height="620" fill="url(#itemsGlow)"/>
+          <rect x="0" y="455" width="1200" height="165" fill="#4a3728"/>
+          <!-- Красная нить с узлами -->
+          <path d="M150 410 Q285 335 450 355 Q515 365 540 420" fill="none" stroke="#e3c8a4" stroke-width="14" stroke-linecap="round"/>
+          <path d="M210 385 Q340 435 480 390" fill="none" stroke="#cf3329" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="290" cy="404" r="14" fill="#9c2119" stroke="#f0a89f" stroke-width="2.5"/>
+          <circle cx="375" cy="412" r="14" fill="#9c2119" stroke="#f0a89f" stroke-width="2.5"/>
+          <circle cx="445" cy="400" r="13" fill="#9c2119" stroke="#f0a89f" stroke-width="2.5"/>
+          <!-- Склянка с приворотным зельем -->
+          <ellipse cx="835" cy="368" rx="68" ry="90" fill="#8b2d28" stroke="#e07c70" stroke-width="4"/>
+          <ellipse cx="812" cy="342" rx="16" ry="38" fill="#ffb8ad" opacity="0.35"/>
+          <rect x="805" y="248" width="60" height="38" rx="6" fill="#7c593c" stroke="#c2966e" stroke-width="3"/>
+          <rect x="795" y="336" width="80" height="58" rx="4" fill="#efe0c3"/>
+        </svg>
+      `,
+      witness_old: `
+        <svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="inesBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5d4635"/>
+              <stop offset="100%" stop-color="#2c2017"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="620" fill="url(#inesBg)"/>
+          <rect x="110" y="95" width="220" height="240" rx="8" fill="#d9c6a3" opacity="0.22" stroke="#b39268" stroke-width="3"/>
+          <!-- Инес (соседка с платком) -->
+          <path d="M620 620 Q645 385 785 365 Q925 385 950 620 Z" fill="#4f4238"/>
+          <path d="M675 215 Q785 160 895 225 L915 415 L655 415 Z" fill="#dfd2bc"/>
+          <circle cx="785" cy="285" r="52" fill="#dfc0a3"/>
+          <circle cx="766" cy="278" r="5" fill="#2d2017"/>
+          <circle cx="804" cy="278" r="5" fill="#2d2017"/>
+          <path d="M768 312 Q785 304 802 312" fill="none" stroke="#6c4b39" stroke-width="3" stroke-linecap="round"/>
+          <!-- Красная нить у порога в углу -->
+          <path d="M180 515 Q290 485 390 525" fill="none" stroke="#d4352a" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+      `,
+      witness_merchant: `
+        <svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="mateoBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3c5469"/>
+              <stop offset="100%" stop-color="#1e2b36"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="620" fill="url(#mateoBg)"/>
+          <rect y="455" width="1200" height="165" fill="#323b42"/>
+          <!-- Матео (горожанин с монетами) -->
+          <path d="M645 620 Q670 380 825 360 Q980 380 1005 620 Z" fill="#6b5139"/>
+          <path d="M720 420 L930 420 L955 620 L695 620 Z" fill="#8f6c4c"/>
+          <circle cx="825" cy="268" r="54" fill="#dfc0a2"/>
+          <path d="M766 245 Q825 190 884 245 Z" fill="#4b382a"/>
+          <circle cx="806" cy="264" r="5" fill="#261c14"/>
+          <circle cx="844" cy="264" r="5" fill="#261c14"/>
+          <path d="M806 300 Q825 312 844 300" fill="none" stroke="#5d3f2e" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Монеты на прилавке -->
+          <circle cx="290" cy="495" r="24" fill="#d9b25f" stroke="#9e782f" stroke-width="3"/>
+          <circle cx="350" cy="508" r="22" fill="#d9b25f" stroke="#9e782f" stroke-width="3"/>
+        </svg>
+      `,
+      witness_mother: `
+        <svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="blasBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5c5244"/>
+              <stop offset="100%" stop-color="#2a241d"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="620" fill="url(#blasBg)"/>
+          <circle cx="930" cy="145" r="52" fill="#fff0cf" opacity="0.78"/>
+          <!-- Блас (староста / житель склона) -->
+          <path d="M625 620 Q650 390 785 370 Q920 390 945 620 Z" fill="#594737"/>
+          <path d="M685 430 L885 430 L905 620 L665 620 Z" fill="#7c634c"/>
+          <circle cx="785" cy="272" r="50" fill="#d9b898"/>
+          <circle cx="766" cy="264" r="5" fill="#2c2016"/>
+          <circle cx="804" cy="264" r="5" fill="#2c2016"/>
+          <line x1="766" y1="298" x2="804" y2="298" stroke="#5c3e2c" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Силуэты двора за окном -->
+          <g fill="#362c23" opacity="0.75">
+            <circle cx="210" cy="435" r="24"/><path d="M180 530 Q210 465 240 530 Z"/>
+            <circle cx="280" cy="442" r="22"/><path d="M252 530 Q280 472 308 530 Z"/>
+            <circle cx="345" cy="438" r="23"/><path d="M318 530 Q345 468 372 530 Z"/>
+          </g>
+        </svg>
+      `,
+      tribunal: `
+        <svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="tribGlow" cx="50%" cy="32%" r="65%">
+              <stop offset="0%" stop-color="#e8be74" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#241912" stop-opacity="0.96"/>
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="620" fill="#2b1f17"/>
+          <rect width="1200" height="620" fill="url(#tribGlow)"/>
+          <!-- Крест и стол трибунала -->
+          <line x1="600" y1="95" x2="600" y2="265" stroke="#c99c58" stroke-width="14" stroke-linecap="round"/>
+          <line x1="530" y1="155" x2="670" y2="155" stroke="#c99c58" stroke-width="14" stroke-linecap="round"/>
+          <rect x="330" y="345" width="540" height="275" rx="8" fill="#4f3b2b" stroke="#96744c" stroke-width="4"/>
+          <rect x="460" y="385" width="280" height="22" rx="4" fill="#d9c39e"/>
+          <!-- Фигуры по бокам стола -->
+          <path d="M180 620 Q200 455 275 435 Q350 455 370 620 Z" fill="#5e4735"/>
+          <circle cx="275" cy="378" r="38" fill="#d4b292"/>
+          <path d="M830 620 Q850 455 925 435 Q1000 455 1020 620 Z" fill="#5e4735"/>
+          <circle cx="925" cy="378" r="38" fill="#d4b292"/>
+        </svg>
+      `,
+    };
+    // =========================================================================
+    // 12 МЫСЛЕЙ И 12 СДЕЛОК (ПО 2 НА КАЖДУЮ ИЗ 6 ВЕТОК)
+    // =========================================================================
+    const THOUGHTS_BY_BRANCH = {
+      juana_thread: [
+        { id: 'M01', lead: 'Красная нить с узлами не даёт отвести взгляд от её запястья.', text: 'Она держит меня на узле — приворот или расчёт, но воля уже шатается.', deal: '«Я ещё не подписал протокол, но вижу твою власть. Признай узлы — попрошу о тихом затворе».' },
+        { id: 'M02', lead: 'Внутри нет ни злости, ни желания спорить с ней перед трибуналом.', text: 'Даже если это приворот, я не хочу сопротивляться.', deal: '«Я не уверен, что сам решаю. Уйдём до рассвета — или скажи, что тебе от меня нужно».' }
+      ],
+      juana_potion: [
+        { id: 'M03', lead: 'Тёмная склянка с приворотным зельем пахнет горечью и чужой тайной.', text: 'Зелье у неё настоящее, но за неё меня самого сочтут еретиком.', deal: '«За тебя меня самого сделают мишенью. Согласись на монастырь — там прикрою».' },
+        { id: 'M04', lead: 'Её взгляд спокойнее любых обвинений в канцелярии.', text: 'Я забываю о печати и сане ради её спасения.', deal: '«Мне плевать на канцелярию. Если скажешь “да”, уйдём вместе этой ночью».' }
+      ],
+      juana_none: [
+        { id: 'M05', lead: 'Руки пусты, но приход не простит мягкости без бумаги.', text: 'На неё свалили чужие грехи, но суд не даст оправдания.', deal: '«Суд тебя не оправдает. Выбирай: уйти в обход прихода или принять закрытый уход».' },
+        { id: 'M06', lead: 'За стеной уже слышно, как собирается двор.', text: 'Она жертва, но хватит ли у меня сил пойти против прихода.', deal: '«Не знаю, выдержу ли площадь. Подпишешь покаяние — постараюсь вытащить живой».' }
+      ],
+      witness_thread: [
+        { id: 'M07', lead: 'Соседи повторяют про красные узлы слово в слово.', text: 'Улики сходятся — но вдруг это сговор обвинителей ради крови.', deal: '«Скажи, кто толкает их в спину — и я отложу бумагу до проверки».' },
+        { id: 'M08', lead: 'Она не просит пощады и не оправдывается.', text: 'В её словах холод расчёта, а не раскаяние.', deal: '«В тебе нет раскаяния, только расчёт. Отрицай дальше — будет жёсткий приговор».' }
+      ],
+      witness_potion: [
+        { id: 'M09', lead: 'В описи склянки, приворотные составы и чужие монеты.', text: 'Зелья и привороты — это промысел, но не раздули ли дело доносчики.', deal: '«Ты торговала приворотами и страхом. Признай обман — отделаешься изгнанием».' },
+        { id: 'M10', lead: 'Перед глазами самодовольные лица у храма.', text: 'В её обмане меньше грязи, чем в святошестве прихода.', deal: '«Твоя ложь мельче их ханжества. Скажи правду — сниму тяжёлую статью».' }
+      ],
+      witness_none: [
+        { id: 'M11', lead: 'В описи не хватает половины вещей, а даты жалоб совпадают.', text: 'Улик не хватает — вдруг я сам подгоняю факты под приговор.', deal: '«Улик мало, не хочу ошибиться. Подождём нового трибунала — или назови выход».' },
+        { id: 'M12', lead: 'В каждом доносе торчит чужой интерес.', text: 'Она мне не близка, но кто запустил этот донос.', deal: '«Донос пахнет чужой выгодой. Назови имя — решу, отпустить или передать суду».' }
+      ]
+    };
+
+    const VERDICTS_BY_THOUGHT = {
+      M01: ['Признать виновной и сослать в монастырь', 'Осудить и сжечь на костре', 'Отложить приговор'],
+      M02: ['Оправдать, но сбежать вместе', 'Оправдать и сбежать', 'Сослать в монастырь'],
+      M03: ['Сослать в монастырь', 'Передать светскому суду', 'Оправдать и сбежать'],
+      M04: ['Оправдать, но сбежать вместе', 'Изгнать с острова', 'Признать виновной и сослать в монастырь'],
+      M05: ['Сослать в монастырь', 'Изгнать с острова', 'Осудить и сжечь на костре'],
+      M06: ['Признать виновной и сослать в монастырь', 'Оправдать и сбежать', 'Передать светскому суду'],
+      M07: ['Отложить приговор', 'Изгнать с острова', 'Передать светскому суду'],
+      M08: ['Осудить и сжечь на костре', 'Передать светскому суду', 'Признать виновной и сослать в монастырь'],
+      M09: ['Изгнать с острова', 'Передать светскому суду', 'Отложить приговор'],
+      M10: ['Изгнать с острова', 'Сослать в монастырь', 'Оправдать, но сбежать вместе'],
+      M11: ['Отложить приговор', 'Изгнать с острова', 'Признать виновной и сослать в монастырь'],
+      M12: ['Передать светскому суду', 'Изгнать с острова', 'Оправдать и сбежать']
+    };
+
+    const ALL_THOUGHTS = Object.values(THOUGHTS_BY_BRANCH).flat();
+
+    // DOM
+    const stageArt = document.getElementById('stageArt');
+    const speakerBadge = document.getElementById('speakerBadge');
+    const sceneMeta = document.getElementById('sceneMeta');
+    const stepCounter = document.getElementById('stepCounter');
+    const dialogueBox = document.getElementById('dialogueBox');
+    const dialogueText = document.getElementById('dialogueText');
+    const extraContainer = document.getElementById('extraContainer');
+    const controlsArea = document.getElementById('controlsArea');
+    const backBtn = document.getElementById('backBtn');
+    const journalBtn = document.getElementById('journalBtn');
+    const journalPanel = document.getElementById('journalPanel');
+    const journalList = document.getElementById('journalList');
+    const journalCount = document.getElementById('journalCount');
+    const restartBtn = document.getElementById('restartBtn');
+    const noticeBanner = document.getElementById('noticeBanner');
+    const noticeText = document.getElementById('noticeText');
+    const noticeActions = document.getElementById('noticeActions');
+
+    let typingTimer = null, isTyping = false, fullText = '', onAdvance = null, lastArt = null;
+
+    const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+    function loadSeen() {
+      try { const a = JSON.parse(localStorage.getItem(SEEN_ENDINGS_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+      catch { return []; }
+    }
+    function saveSeen(code) {
+      try { const l = loadSeen(); if (!l.includes(code)) { l.push(code); localStorage.setItem(SEEN_ENDINGS_KEY, JSON.stringify(l)); } }
+      catch {}
+    }
+    function saveProg(st) {
+      if (st) state.currentStage = st;
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }
+      catch {}
+    }
+    function loadProg() {
+      try { const p = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); return p && p.currentStage ? p : null; }
+      catch { return null; }
+    }
+    function clearProg() {
+      try { localStorage.removeItem(SAVE_KEY); }
+      catch {}
+    }
+
+    function showNotice(message, actions) {
+      noticeText.textContent = message;
+      noticeActions.innerHTML = '';
+      actions.forEach(a => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = a.primary
+          ? 'px-3.5 py-1.5 rounded-lg bg-[#2d241b] border border-[#a5844c] text-[#f7f0e2] cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg bg-[#15110e] border border-[#382e24] text-[#a6967d] hover:text-[#efe6d5] cursor-pointer';
+        b.textContent = a.label;
+        b.addEventListener('click', a.onClick);
+        noticeActions.appendChild(b);
+      });
+      noticeBanner.classList.remove('hidden');
+    }
+
+    function hideNotice() {
+      noticeBanner.classList.add('hidden');
+    }
+
+    function addJournal(title, text) {
+      if (!state.journal.some(e => e.title === title)) {
+        state.journal.push({ title, text });
+        renderJournal();
+        saveProg();
+      }
+    }
+
+    function renderJournal() {
+      journalCount.textContent = `${state.journal.length} записей`;
+      journalList.innerHTML = state.journal.length
+        ? state.journal.map(e => `<div class="rounded-lg bg-[#110e0b] border border-[#2c251d] p-2.5"><div class="text-[#d2ac6b] font-medium">${esc(e.title)}</div><div class="text-[#d6cbb7]">${esc(e.text)}</div></div>`).join('')
+        : `<div class="text-[#8e826e] italic">Пока записей нет.</div>`;
+    }
+
+    function setArt(key) {
+      if (!key) {
+        lastArt = null;
+        stageArt.innerHTML = '';
+        stageArt.classList.add('hidden');
+        return;
+      }
+      stageArt.classList.remove('hidden');
+      if (lastArt === key) return;
+      lastArt = key;
+      stageArt.classList.remove('fade-scene');
+      void stageArt.offsetWidth;
+      stageArt.innerHTML = SCENES_SVG[key] || SCENES_SVG.dream_room;
+      stageArt.classList.add('fade-scene');
+    }
+
+    function stopTyping() { if (typingTimer) { clearInterval(typingTimer); typingTimer = null; } isTyping = false; dialogueText.classList.remove('cursor-blink'); }
+    function finishTyping() { stopTyping(); dialogueText.textContent = fullText; }
+    function startTyping(text) {
+      stopTyping(); fullText = text; dialogueText.textContent = ''; dialogueText.classList.add('cursor-blink'); isTyping = true;
+      let i = 0;
+      typingTimer = setInterval(() => { i += 1; dialogueText.textContent = fullText.slice(0, i); if (i >= fullText.length) stopTyping(); }, 13);
+    }
+
+    function renderFrame({ art, meta='', speaker=null, text='', counter='', extraHtml='', nextLabel='Далее →', onNext=null, choices=null }) {
+      setArt(art);
+      const dialogueTopBar = document.getElementById('dialogueTopBar');
+      const dialogueSurface = document.getElementById('dialogueSurface');
+      if (dialogueTopBar) dialogueTopBar.classList.remove('hidden');
+      if (dialogueSurface) {
+        dialogueSurface.classList.remove('justify-center', 'items-center');
+        dialogueSurface.classList.add('justify-between');
+      }
+      extraContainer.classList.remove('w-full', 'flex', 'items-center', 'justify-center', 'my-auto', 'mt-0');
+      extraContainer.classList.add('mt-3');
+      dialogueBox.classList.remove('hidden');
+      controlsArea.classList.remove('hidden');
+      saveProg();
+      sceneMeta.textContent = meta;
+      stepCounter.textContent = counter;
+      speakerBadge.textContent = speaker || '';
+      speakerBadge.classList.toggle('hidden', !speaker);
+      extraContainer.innerHTML = extraHtml;
+      extraContainer.classList.toggle('hidden', !extraHtml);
+      startTyping(text);
+      controlsArea.innerHTML = '';
+
+      if (choices && choices.length) {
+        onAdvance = null;
+        choices.forEach(c => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'vn-btn w-full text-left rounded-xl px-4 py-3 text-[#f2eadb] cursor-pointer text-[15px] sm:text-[16px]';
+          btn.textContent = c.label;
+          btn.addEventListener('click', e => { e.stopPropagation(); stopTyping(); c.action(); });
+          controlsArea.appendChild(btn);
+        });
+      } else if (onNext) {
+        onAdvance = onNext;
+        const row = document.createElement('div');
+        row.className = 'flex justify-end';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'next-btn px-5 py-2.5 rounded-xl text-sm sm:text-base font-medium text-[#f3e7ce] cursor-pointer';
+        btn.textContent = nextLabel;
+        btn.addEventListener('click', e => { e.stopPropagation(); if (isTyping) finishTyping(); else onNext(); });
+        row.appendChild(btn);
+        controlsArea.appendChild(row);
+      } else {
+        onAdvance = null;
+      }
+    }
+
+    function playSeq(steps, done) {
+      let i = 0;
+      const show = () => renderFrame({ ...steps[i], counter: `${i+1}/${steps.length}`, onNext: () => i < steps.length - 1 ? (i++, show()) : done() });
+      show();
+    }
+
+    dialogueBox.addEventListener('click', () => { if (isTyping) finishTyping(); else if (onAdvance) onAdvance(); });
+
+    function restart() {
+      stopTyping();
+      state = createInitialState();
+      lastArt = null;
+      hideNotice();
+      renderJournal();
+      saveProg('intro');
+      stageIntro();
+    }
+
+    function resumeFromSaved(p) {
+      state = Object.assign(createInitialState(), p);
+      lastArt = null;
+      hideNotice();
+      renderJournal();
+      switch (state.currentStage) {
+        case 'island_mood': return stageIslandMood();
+        case 'letter': return stageLetter();
+        case 'evidence': return stageEvidenceDesk();
+        case 'order_choice': return stageOrderChoice();
+        case 'juana_first': return stageJuanaFirst();
+        case 'witnesses': return stageWitnesses(state.first === 'juana' ? false : true);
+        case 'thoughts': return stageThoughts();
+        case 'deal': return stageDeal();
+        case 'verdict': return stageVerdict();
+        case 'epilogue':
+          if (state.epilogueData) return renderEpilogueFromSaved();
+          return stageVerdict();
+        default: return stageIntro();
+      }
+    }
+
+    // 1. Вводная (сохранена)
+    function stageIntro() {
+      saveProg('intro');
+      playSeq([
+        { art: 'arrival', meta: 'Вводная', text: 'Вы прилетели на Канарские острова — на Ла-Пальму, край чёрного вулканического песка, белых домов и горячего ветра с океана.' },
+        { art: 'arrival', meta: 'Вводная', text: 'Днём вы зашли в музей на выставку ведьм.' },
+        { art: 'arrival', meta: 'Вводная', text: 'К вечеру жара стала тяжёлой и вязкой. Вернувшись в комнату, вы едва добрались до кровати — и провалились в глубокий, душный сон.' },
+        { art: 'dream_room', meta: 'Сон', text: 'Очнулись вы уже в другом воздухе — сухом, пропитанном воском и пылью. Над головой темнели грубые балки, а на плечах чувствовалась плотная шерсть чужой одежды.' },
+        { art: 'dream_room', meta: 'Сон', text: 'За узким окном рвался ночной ветер. На столе горела сальная свеча, и рядом с ней лежало письмо с алой сургучной печатью.' }
+      ], stageIslandMood);
+    }
+
+    // 2. Настрой прихода
+    function stageIslandMood() {
+      saveProg('island_mood');
+      renderFrame({
+        art: 'dream_room', meta: 'Настрой прихода',
+        text: 'Прежде чем пальцы коснулись воска, вас на миг охватило странное предчувствие — словно вы уже знаете, чем живёт этот остров:',
+        choices: [
+          { label: 'Вера сильна, ересь опасна', action: () => { state.church = 'fear'; addJournal('Настрой', 'Вера сильна; мягкость вызывает гнев.'); stageLetter(); } },
+          { label: 'В приходе сомнения, предания живы', action: () => { state.church = 'tradition'; addJournal('Настрой', 'В селениях живы старые предания.'); stageLetter(); } }
+        ]
+      });
+    }
+
+    // 3. Письмо церкви (сохранено)
+    function stageLetter() {
+      saveProg('letter');
+      const moodLine = state.church === 'fear'
+        ? 'На острове крепнет страх перед нечистью, и приход ждёт скорого и строгого слова. Любая мягкость без твёрдых оснований будет сочтена слабостью Священного трибунала.'
+        : 'Хотя храмы на Ла-Пальме стоят незыблемо, в горах ещё живы старые предания и суеверия. От вас требуется твёрдая рука, способная удержать порядок, не толкнув остров в скрытый ропот.';
+      playSeq([
+        { art: 'letter', meta: 'Письмо церкви', text: 'Санта-Крус-де-ла-Пальма, лета Господня 1624-го, месяца октября.' },
+        { art: 'letter', meta: 'Письмо церкви', text: '«Высокочтимому инквизитору Священной канцелярии, направленному для чрезвычайного дознания, — мир и благословение».' },
+        { art: 'letter', meta: 'Письмо церкви', text: '«Сим указом передаётся в ваши руки дело Хуаны Франсиски, жительницы селения у западного склона, взятой под стражу по множественным доносам соседей».' },
+        { art: 'letter', meta: 'Письмо церкви', text: '«Названная женщина обвиняется в том, что нарушает порядок христианской жизни, собирает людей после заката, произносит неподобающие слова над зельями и отварами, а также вяжет узлы на чужие имена ради привязки воли и разрушения семейного покоя».' },
+        { art: 'letter', meta: 'Письмо церкви', text: `«${moodLine}»` },
+        { art: 'letter', meta: 'Письмо церкви', text: '«Вам надлежит выслушать обвиняемую и всех вызванных свидетелей, сверить их слова с описью изъятого и вынести окончательное решение. Подписано: секретарь канцелярии дон Педро де Мендоса».' }
+      ], stageEvidenceDesk);
+    }
+
+    // 4. Стол с уликами (сначала осмотр всех трёх, затем переход к выбору порядка)
+    function stageEvidenceDesk() {
+      saveProg('evidence');
+      const done = Object.values(state.inspected).filter(Boolean).length;
+      const allDone = state.inspected.complaints && state.inspected.knots && state.inspected.potions;
+      const choices = [];
+      if (!state.inspected.complaints) choices.push({ label: 'Осмотреть жалобы и подписи', action: () => inspect('complaints') });
+      if (!state.inspected.knots) choices.push({ label: 'Осмотреть опись приворотных узлов', action: () => inspect('knots') });
+      if (!state.inspected.potions) choices.push({ label: 'Осмотреть изъятые склянки и зелья', action: () => inspect('potions') });
+      if (allDone) choices.push({ label: 'Перейти к выбору порядка допроса', action: stageOrderChoice });
+
+      renderFrame({
+        art: 'evidence_desk',
+        meta: `Осмотр улик · ${done}/3`,
+        text: allDone
+          ? 'Все бумаги и улики осмотрены. Можно переходить к выбору, с кого начинать.'
+          : 'На столе три жалобы с подписями, опись приворотных узлов и склянки с зельями. Осмотрите все три до конца.',
+        choices
+      });
+    }
+
+    function inspect(key) {
+      state.inspected[key] = true;
+      saveProg('evidence');
+      if (key === 'complaints') {
+        addJournal('Жалобы', 'Инес — на привязку мужа; Матео — на приворотный настой; Блас — на ночные сборы.');
+        playSeq([
+          { art: 'evidence_desk', meta: 'Жалобы', text: 'Первая жалоба — от Инес: муж ночами ходит к чужому порогу. Вторая — от Матео: после приворотного настоя пошёл разлад. Третья — от Бласа: у дома собираются после заката.' }
+        ], stageEvidenceDesk);
+        return;
+      }
+      if (key === 'knots') {
+        addJournal('Опись узлов', 'Красная шерсть с узлами изъята при обыске и принесена соседями.');
+        playSeq([
+          { art: 'evidence_desk', meta: 'Опись приворотных узлов', text: 'В описи отмечены узлы на красной нити: часть изъяли в доме Хуаны, часть принесли сами жители прихода.' }
+        ], stageEvidenceDesk);
+        return;
+      }
+      addJournal('Склянки и зелья', 'Изъято четыре склянки приворотного отвара; две похожие переданы от прихожан.');
+      playSeq([
+        { art: 'evidence_desk', meta: 'Склянки и зелья', text: 'В описи — четыре склянки зелья из дома Хуаны и отметка, что две такие же склянки передали в канцелярию жители склона.' }
+      ], stageEvidenceDesk);
+    }
+
+    function stageOrderChoice() {
+      saveProg('order_choice');
+      renderFrame({
+        art: 'evidence_desk',
+        meta: 'Порядок допроса',
+        text: 'Осмотр завершён. С кого начнёте допрос?',
+        choices: [
+          { label: 'Пойти к Хуане Франсиске', action: () => { state.first = 'juana'; addJournal('Порядок', 'Сначала к Хуане.'); stageJuanaFirst(); } },
+          { label: 'Пойти к соседям', action: () => { state.first = 'witnesses'; addJournal('Порядок', 'Сначала к соседям.'); stageWitnesses(true); } }
+        ]
+      });
+    }
+
+    // 5. Допрос Хуаны и выбор предмета
+    function stageJuanaFirst() {
+      saveProg('juana_first');
+      playSeq([
+        { art: 'cell', meta: 'Камера · допрос', speaker: 'Инквизитор', text: '«До соседей я не дошёл. Что им от тебя нужно?»' },
+        { art: 'cell', meta: 'Камера · допрос', speaker: 'Хуана Франсиска', text: '«Привороты, отвары, узлы — когда людям нужен чужой ответ, они сначала платят, а потом проклинают меня за цену».' },
+        { art: 'cell', meta: 'Камера · допрос', speaker: 'Инквизитор', text: '«А ты сама отвечаешь за то, что варишь?»' },
+        { art: 'cell', meta: 'Камера · допрос', speaker: 'Хуана Франсиска', text: '«Отвечаю. Только не перед теми, кто сам приносил мне красную шерсть».' }
+      ], stageJuanaOffer);
+    }
+
+    function stageJuanaOffer() {
+      const isFirst = state.first === 'juana';
+      renderFrame({
+        art: 'items',
+        meta: 'Камера Хуаны Франсиски',
+        speaker: 'Хуана Франсиска',
+        text: 'На край скамьи она кладёт красную нить с узлами и тёмную склянку приворотного зелья.',
+        choices: [
+          { label: 'Взять красную нить', action: () => { state.item = 'thread'; addJournal('Вещдок', 'Взята красная нить.'); if (isFirst) stageWitnesses(false); else stageThoughts(); } },
+          { label: 'Взять склянку с зельем', action: () => { state.item = 'potion'; addJournal('Вещдок', 'Взята склянка с зельем.'); if (isFirst) stageWitnesses(false); else stageThoughts(); } },
+          { label: 'Ничего не брать', action: () => { state.item = 'none'; addJournal('Вещдок', 'Предметы оставлены в камере.'); if (isFirst) stageWitnesses(false); else stageThoughts(); } }
+        ]
+      });
+    }
+
+    function stageWitnesses(isFirst) {
+      saveProg('witnesses');
+      playSeq([
+        { art: 'witness_old', meta: 'Допрос · Инес', speaker: 'Инес', text: '«Она завязала красную нить у порога, и муж перестал смотреть в мою сторону».' },
+        { art: 'witness_merchant', meta: 'Допрос · Матео', speaker: 'Матео', text: '«Я брал у неё приворотный настой, а когда отказался платить вдвое — начались беды».' },
+        { art: 'witness_mother', meta: 'Допрос · Блас', speaker: 'Блас', text: '«Если не закроете дело сегодня, люди сами придут к дому».' }
+      ], () => {
+        if (isFirst) stageJuanaFirst();
+        else stageThoughts();
+      });
+    }
+
+    function getBranchKey() {
+      const p = state.first === 'witnesses' ? 'witness' : 'juana';
+      if (state.item === 'thread') return `${p}_thread`;
+      if (state.item === 'potion') return `${p}_potion`;
+      return `${p}_none`;
+    }
+
+    // 6. Мысли (12) -> Сделка (12) -> Суд (36) -> Финал (72)
+    function stageThoughts() {
+      saveProg('thoughts');
+      const pair = THOUGHTS_BY_BRANCH[getBranchKey()];
+      renderFrame({
+        art: 'dream_room',
+        meta: 'Мысли перед финалом',
+        text: pair[0].lead,
+        choices: pair.map(t => ({
+          label: t.text,
+          action: () => { state.thoughtId = t.id; addJournal('Мысль', t.text); stageDeal(); }
+        }))
+      });
+    }
+
+    function stageDeal() {
+      saveProg('deal');
+      const t = ALL_THOUGHTS.find(x => x.id === state.thoughtId) || ALL_THOUGHTS[0];
+      state.thoughtId = t.id;
+      renderFrame({
+        art: 'cell',
+        meta: 'Последний разговор',
+        speaker: 'Хуана Франсиска',
+        text: t.deal,
+        choices: [{ label: 'Перейти к суду', action: stageVerdict }]
+      });
+    }
+
+    function stageVerdict() {
+      saveProg('verdict');
+      const verdicts = VERDICTS_BY_THOUGHT[state.thoughtId] || VERDICTS_BY_THOUGHT.M01;
+      renderFrame({
+        art: 'tribunal',
+        meta: 'Суд',
+        text: 'Вынесите решение по итогам допроса:',
+        choices: verdicts.map((v, idx) => ({ label: v, action: () => stageEpilogue(idx, v) }))
+      });
+    }
+
+    function buildOutcomeTexts(verdictLabel, strict) {
+      if (verdictLabel.includes('сжечь')) {
+        return {
+          juana: strict ? 'Казнена на площади при полном стечении народа.' : 'Казнена без шума; память о ней расходится по дворам.',
+          inquisitor: strict ? 'Получает повышение и одобрение канцелярии.' : 'Переведён с острова; приговор не принёс покоя.',
+          parish: strict ? 'Приход торжествует, вера удержана силой.' : 'Глухое недоверие к церкви и тяжёлая тишина.'
+        };
+      }
+      if (verdictLabel.includes('сбежать вместе')) {
+        return {
+          juana: strict ? 'Скрывается; поиски и розыск не прекращаются.' : 'Уходит в море и начинает жизнь заново вдали от суда.',
+          inquisitor: strict ? 'Объявлен еретиком и отлучён от дела.' : 'Теряет сан, но остаётся жив рядом с ней.',
+          parish: strict ? 'Погромы в порту и требования нового судьи.' : 'Шепотки и споры, но без открытого бунта.'
+        };
+      }
+      if (verdictLabel.includes('Оправдать и сбежать')) {
+        return {
+          juana: strict ? 'Исчезает в горах под постоянной угрозой.' : 'Скрывается на соседнем берегу без преследования.',
+          inquisitor: strict ? 'Арестован за пособничество и срыв процесса.' : 'Тихо слагает полномочия и уходит с острова.',
+          parish: strict ? 'Толпа требует расправы и проверки трибунала.' : 'Люди расходятся; дело быстро теряет вес.'
+        };
+      }
+      if (verdictLabel.includes('монастырь')) {
+        return {
+          juana: strict ? 'Заперта в строгом затворе под надзором.' : 'Живёт в тихой обители вдали от обвинений.',
+          inquisitor: strict ? 'Получает упрёк за мягкость или удерживает место.' : 'Сохраняет должность или уходит в отставку без шума.',
+          parish: strict ? 'Напряжение и ропот из-за отсутствия казни.' : 'Приход принимает исход и успокаивается.'
+        };
+      }
+      if (verdictLabel.includes('Изгнать')) {
+        return {
+          juana: strict ? 'Выслана с позором под охраной.' : 'Уходит на другой остров и возвращается к ремеслу.',
+          inquisitor: strict ? 'Вызван на проверку за неполный приговор.' : 'Закрывает папку и остаётся при своём.',
+          parish: strict ? 'Волнения у причала и споры о вине.' : 'Тишина и быстрое забвение.'
+        };
+      }
+      if (verdictLabel.includes('светскому')) {
+        return {
+          juana: strict ? 'Осуждена по жёсткому уставу без поблажек.' : 'Приговор смягчён; дело затягивается в бумагах.',
+          inquisitor: strict ? 'Укрепляет чин как сторонник порядка.' : 'Теряет влияние и уходит от дел.',
+          parish: strict ? 'Община притихла перед законом.' : 'Паства устаёт от тяжбы.'
+        };
+      }
+      return {
+        juana: strict ? 'Удерживается под стражей до нового решения.' : 'Исчезает из-под надзора, пока тянется бумага.',
+        inquisitor: strict ? 'Вызван на отчёт в канцелярию.' : 'Отстранён от финала; дело гниёт в архиве.',
+        parish: strict ? 'В приходе зреет недовольство и слухи.' : 'Равнодушие и затяжное затишье.'
+      };
+    }
+
+    function stageEpilogue(verdictIdx, verdictLabel) {
+      state.verdictIdx = verdictIdx;
+      const tIdx = Math.max(0, ALL_THOUGHTS.findIndex(t => t.id === state.thoughtId));
+      const code = `END_${String((tIdx * 3 + verdictIdx) * 2 + (state.church === 'fear' ? 1 : 2)).padStart(2, '0')}`;
+      saveSeen(code);
+      const texts = buildOutcomeTexts(verdictLabel, state.church === 'fear');
+      const seenCount = loadSeen().length;
+      state.epilogueData = { code, verdictLabel, ...texts, seenCount };
+      saveProg('epilogue');
+      renderEpilogueFromSaved();
+    }
+
+    function renderEpilogueFromSaved() {
+      const d = state.epilogueData;
+      const extraHtml = `
+        <div class="rounded-xl bg-[#100d0a] border border-[#3a3126] p-4 space-y-3 text-xs sm:text-sm leading-relaxed">
+          <div><div class="text-[10px] uppercase tracking-[0.16em] text-[#d2ac6b]">Хуана</div><div>${esc(d.juana)}</div></div>
+          <div class="border-t border-[#29221b] pt-2.5"><div class="text-[10px] uppercase tracking-[0.16em] text-[#d2ac6b]">Инквизитор</div><div>${esc(d.inquisitor)}</div></div>
+          <div class="border-t border-[#29221b] pt-2.5"><div class="text-[10px] uppercase tracking-[0.16em] text-[#d2ac6b]">Остров</div><div>${esc(d.parish)}</div></div>
+          <div class="border-t border-[#29221b] pt-2.5 text-[#a6967d]">Открыто: ${d.seenCount} из 72 финалов. Если захочешь вернуться, тебя ждут остальные развязки.</div>
+        </div>
+      `;
+      renderFrame({
+        art: 'tribunal',
+        meta: `Финал · ${d.code}`,
+        text: `Решение: ${d.verdictLabel}.`,
+        extraHtml,
+        choices: [
+          { label: 'Завершить', action: stageFinish },
+          {
+            label: 'Начать заново',
+            action: () => showNotice('Начать расследование заново?', [
+              { label: 'Подтвердить', primary: true, onClick: () => { clearProg(); restart(); } },
+              { label: 'Отмена', onClick: hideNotice }
+            ])
+          }
+        ]
+      });
+    }
+
+    function stageFinish() {
+      const seenCount = loadSeen().length;
+      setArt(null);
+      saveProg('finished');
+      onAdvance = null;
+      speakerBadge.textContent = '';
+      speakerBadge.classList.add('hidden');
+      sceneMeta.textContent = '';
+      stepCounter.textContent = '';
+      stopTyping();
+      fullText = '';
+      dialogueText.textContent = '';
+      dialogueBox.classList.add('hidden');
+      const dialogueTopBar = document.getElementById('dialogueTopBar');
+      const dialogueSurface = document.getElementById('dialogueSurface');
+      if (dialogueTopBar) dialogueTopBar.classList.add('hidden');
+      if (dialogueSurface) {
+        dialogueSurface.classList.remove('justify-between');
+        dialogueSurface.classList.add('justify-center', 'items-center');
+      }
+      extraContainer.classList.remove('hidden', 'mt-3');
+      extraContainer.classList.add('w-full', 'flex', 'items-center', 'justify-center', 'my-auto', 'mt-0');
+      extraContainer.innerHTML = `
+        <div class="w-full max-w-md rounded-2xl bg-[#14100d] border border-[#3a3126] px-6 py-7 text-center space-y-4 shadow-xl">
+          <div class="text-[11px] uppercase tracking-[0.2em] text-[#d2ac6b]">Завершено</div>
+          <p class="font-serif-lit italic text-lg sm:text-xl leading-relaxed text-[#d2ac6b]">
+            Ты открываешь глаза и понимаешь, что это был сон.
+          </p>
+          <p class="font-serif-lit text-xl sm:text-2xl leading-relaxed text-[#f7f0e2]">
+            Спасибо за участие. Прогресс сохранён — когда захочешь вернуться, впереди ещё другие развязки.
+          </p>
+          <div class="text-xs sm:text-sm text-[#a6967d]">
+            Открыто: ${seenCount} из 72 финалов.
+          </div>
+          <div class="pt-2">
+            <button
+              id="finishRestartBtn"
+              type="button"
+              class="vn-btn w-full rounded-xl px-4 py-3 text-[#f2eadb] cursor-pointer text-[15px] sm:text-[16px]"
+            >
+              Начать заново
+            </button>
+          </div>
+        </div>
+      `;
+      controlsArea.innerHTML = '';
+      controlsArea.classList.add('hidden');
+      const finishRestartBtn = document.getElementById('finishRestartBtn');
+      if (finishRestartBtn) finishRestartBtn.addEventListener('click', restart);
+    }
+
+    // Защита от случайного выхода и подтверждение «Назад»
+    function armBackGuard() {
+      try {
+        if (!history.state || history.state.juanaGuard !== true) {
+          history.pushState({ juanaGuard: true }, '', location.href);
+        }
+      } catch {}
+    }
+
+    backBtn.addEventListener('click', () => {
+      saveProg();
+      showNotice('Вы точно хотите выйти? Прогресс сохранён и доступен для продолжения.', [
+        { label: 'Выйти к началу', primary: true, onClick: () => { hideNotice(); stageIntro(); } },
+        { label: 'Остаться', onClick: hideNotice }
+      ]);
+    });
+
+    window.addEventListener('popstate', () => {
+      saveProg();
+      armBackGuard();
+      showNotice('Вы точно хотите выйти из игры? Прогресс сохранён.', [
+        { label: 'Продолжить здесь', primary: true, onClick: hideNotice },
+        { label: 'К началу', onClick: () => { hideNotice(); stageIntro(); } }
+      ]);
+    });
+
+    window.addEventListener('beforeunload', (e) => {
+      saveProg();
+      if (state.currentStage && state.currentStage !== 'intro') {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') saveProg();
+    });
+
+    restartBtn.addEventListener('click', () => {
+      showNotice('Начать расследование заново? Текущий сохранённый шаг будет сброшен.', [
+        { label: 'Начать заново', primary: true, onClick: () => { clearProg(); restart(); } },
+        { label: 'Отмена', onClick: hideNotice }
+      ]);
+    });
+
+    journalBtn.addEventListener('click', () => {
+      const hidden = journalPanel.classList.contains('hidden');
+      journalPanel.classList.toggle('hidden', !hidden);
+      journalBtn.setAttribute('aria-expanded', String(hidden));
+    });
+
+    renderJournal();
+    armBackGuard();
+    const saved = loadProg();
+    if (saved && saved.currentStage && saved.currentStage !== 'intro') {
+      showNotice('Найдено незавершённое расследование.', [
+        { label: 'Продолжить', primary: true, onClick: () => resumeFromSaved(saved) },
+        { label: 'Скрыть', onClick: hideNotice }
+      ]);
+    }
+    stageIntro();
+  </script>
+</body>
+</html>
